@@ -160,11 +160,20 @@ function normalizeAnswer(value) {
 }
 
 function acceptedAnswers(expected, direction) {
-  // 한국어 뜻은 쉼표로 구분된 동의어를 각각 정답으로 인정.
+  const fullAnswer = normalizeAnswer(expected);
+
+  // 영어 → 한국어: 전체 뜻 또는 개별 의미를 정답으로 인정
   if (direction === 'en-ko') {
-    return String(expected).split(/[,，;；/]/).map(normalizeAnswer).filter(Boolean);
+    const alternatives = String(expected)
+      .split(/[,，;；/]/)
+      .map(normalizeAnswer)
+      .filter(Boolean);
+
+    return [...new Set([fullAnswer, ...alternatives].filter(Boolean))];
   }
-  return [normalizeAnswer(expected)];
+
+  // 한국어 → 영어: 전체 영어 단어만 정답으로 인정
+  return [fullAnswer];
 }
 
 function makeQuestion(record, direction) {
