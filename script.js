@@ -165,7 +165,7 @@ function acceptedAnswers(expected, direction) {
   // 영어 → 한국어: 전체 뜻 또는 개별 의미를 정답으로 인정
   if (direction === 'en-ko') {
     const alternatives = String(expected)
-      .split(/[,，;；/]/)
+      .split(/[,，;]/)
       .map(normalizeAnswer)
       .filter(Boolean);
 
