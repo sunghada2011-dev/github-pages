@@ -315,10 +315,18 @@ document.getElementById('select-all').addEventListener('click', () => {
 document.getElementById('select-none').addEventListener('click', () => {
   document.querySelectorAll('.book-check').forEach(input => input.checked = false);
 });
+let booksVisible = false;
 document.getElementById('show-books').addEventListener('click', async () => {
+  if (booksVisible) {
+    viewEl.innerHTML = '';
+    booksVisible = false;
+    setStatus('단어장을 숨겼습니다.');
+    return;
+  }
   try {
     const records = await getSelectedRecords();
     renderTable(records);
+    booksVisible = true;
     setStatus(`${records.length}개 단어를 표시했습니다.`);
   } catch (error) {
     viewEl.innerHTML = `<p id="error">${escapeHtml(error.message)}</p>`;
