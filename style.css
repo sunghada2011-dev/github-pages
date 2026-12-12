@@ -1,0 +1,31 @@
+/* 의도적으로 최소한의 스타일만 적용 */
+:root { color-scheme: light; font-family: system-ui, sans-serif; }
+body { max-width: 1050px; margin: 24px auto; padding: 0 16px; line-height: 1.5; color: #111; }
+h1 { margin-bottom: 0; }
+h2 { margin-top: 32px; border-bottom: 1px solid #bbb; padding-bottom: 5px; }
+button, select, input { font: inherit; }
+button { padding: 5px 10px; cursor: pointer; }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0; }
+.book-options { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+.book-options label { white-space: nowrap; }
+table { border-collapse: collapse; width: 100%; margin: 8px 0 22px; }
+th, td { border: 1px solid #bbb; padding: 7px; text-align: left; vertical-align: top; }
+th { background: #f2f2f2; }
+.group-heading { margin-top: 22px; font-size: 1.15rem; font-weight: 700; }
+.extra-list { margin: 0; padding-left: 18px; }
+.extra-list li { margin: 2px 0; }
+#quiz-area { margin-top: 14px; }
+.quiz-card { border: 1px solid #aaa; padding: 14px; margin: 12px 0; }
+.quiz-prompt { font-size: 1.35rem; font-weight: 700; margin: 4px 0 10px; overflow-wrap: anywhere; }
+.quiz-pronunciation { color: #555; margin-top: -7px; }
+.answer-row { display: grid; grid-template-columns: minmax(120px, 1fr) minmax(160px, 2fr); gap: 10px; align-items: center; margin: 8px 0; }
+.answer-row input { min-width: 0; padding: 6px; }
+.correct { color: #08752b; }
+.incorrect { color: #b00020; }
+.feedback { margin-top: 8px; }
+.muted { color: #666; }
+#error { color: #b00020; white-space: pre-wrap; }
+@media (max-width: 600px) {
+  .answer-row { grid-template-columns: 1fr; gap: 3px; }
+  th, td { padding: 5px; }
+}

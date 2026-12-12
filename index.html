@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vocabulary</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Vocabulary</h1>
+    <p id="status" role="status">단어장을 불러오는 중...</p>
+  </header>
+
+  <main>
+    <section aria-labelledby="select-title">
+      <h2 id="select-title">단어장 선택</h2>
+      <div id="book-list">목록을 불러오는 중...</div>
+      <div class="controls">
+        <button id="refresh-books" type="button">목록 새로고침</button>
+        <button id="select-all" type="button">전체 선택</button>
+        <button id="select-none" type="button">전체 해제</button>
+      </div>
+    </section>
+
+    <section aria-labelledby="view-title">
+      <h2 id="view-title">단어장 보기</h2>
+      <div class="controls">
+        <button id="show-books" type="button">선택한 단어장 보기</button>
+      </div>
+      <div id="vocabulary-view"></div>
+    </section>
+
+    <section aria-labelledby="quiz-title">
+      <h2 id="quiz-title">테스트</h2>
+      <div class="controls">
+        <label>출제 방향
+          <select id="direction">
+            <option value="en-ko">영어 → 한국어</option>
+            <option value="ko-en">한국어 → 영어</option>
+          </select>
+        </label>
+        <button id="start-quiz" type="button">선택한 단어장 테스트 시작</button>
+      </div>
+      <div id="quiz-area" aria-live="polite">
+        <p>단어장을 선택한 뒤 테스트를 시작하세요.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
