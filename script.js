@@ -276,10 +276,11 @@ function gradeAnswers(rows) {
 
   const feedback = document.getElementById('answer-feedback');
   feedback.innerHTML = results.map((result, index) => `
-    <div class="${result.correct ? 'correct' : 'incorrect'}">
-      ${result.correct ? '정답' : '오답'} — ${result.isMain ? '기본 단어' : `부가표현 ${index}`}:
-      ${result.correct ? '' : `입력: ${escapeHtml(result.user || '(빈 답)')} / 정답: ${escapeHtml(result.answer)}`}
-    </div>`).join('');
+      <div class="${result.correct ? 'correct' : 'incorrect'}">
+          ${result.correct ? '정답' : '오답'} — ${result.isMain ? '기본 단어' : `부가표현 ${index}`}:
+          입력: ${escapeHtml(result.user || '(빈 답)')} / 정답: ${escapeHtml(result.answer)}
+      </div>
+  `).join('');
 
   inputs.forEach(input => input.disabled = true);
   const form = document.getElementById('answer-form');
