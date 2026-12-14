@@ -90,11 +90,17 @@ function getWordRecords(bookData, filename) {
       const pronunciation = value[1] ?? '';
       const third = value[2] ?? {};
       let extras = {};
+      let synonyms = [];
+      
       if (third && typeof third === 'object' && !Array.isArray(third)) {
-        extras = third['부가표현'] && typeof third['부가표현'] === 'object'
-          ? third['부가표현'] : third;
+        extras = third['부가표현'] || {};
+      
+        const synonymData = third['유의어'] || [];
+      
+        synonyms = Array.isArray(synonymData)
+          ? synonymData.map(String)
+          : [String(synonymData)];
       }
-      if (Array.isArray(third)) extras = {};
       records.push({
         id: `${filename}::${root}::${word}`,
         filename, bookName: displayName(filename), root, word,
