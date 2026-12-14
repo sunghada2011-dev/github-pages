@@ -90,17 +90,11 @@ function getWordRecords(bookData, filename) {
       const pronunciation = value[1] ?? '';
       const third = value[2] ?? {};
       let extras = {};
-      let synonyms = [];
-      
       if (third && typeof third === 'object' && !Array.isArray(third)) {
-        extras = third['부가표현'] || {};
-      
-        const synonymData = third['유의어'] || [];
-      
-        synonyms = Array.isArray(synonymData)
-          ? synonymData.map(String)
-          : [String(synonymData)];
+        extras = third['부가표현'] && typeof third['부가표현'] === 'object'
+          ? third['부가표현'] : third;
       }
+      if (Array.isArray(third)) extras = {};
       records.push({
         id: `${filename}::${root}::${word}`,
         filename, bookName: displayName(filename), root, word,
@@ -165,29 +159,49 @@ function normalizeAnswer(value) {
   return String(value).trim().toLocaleLowerCase().replace(/\s+/g, ' ');
 }
 
-function acceptedAnswers(expected, direction) {
+function acceptedAnswers(expected, direction, userAnswer = '') {
+
   const fullAnswer = normalizeAnswer(expected);
 
-  // 영어 → 한국어: 전체 뜻 또는 개별 의미를 정답으로 인정
+  // 영어 → 한국어
   if (direction === 'en-ko') {
-    const alternatives = String(expected)
-      .split(/[,，;]/)
+
+    // 원래 정답을 쉼표와 세미콜론으로 분리
+    const expectedParts = String(expected)
+      .split(/,\s*|;\s*/)
       .map(normalizeAnswer)
       .filter(Boolean);
 
-    return [...new Set([fullAnswer, ...alternatives].filter(Boolean))];
+    // 입력한 답을 쉼표로 분리
+    const userParts = String(userAnswer)
+      .split(/,\s*/)
+      .map(normalizeAnswer)
+      .filter(Boolean);
+
+    // 입력한 모든 표현이 원래 정답에 포함되어 있는지 확인
+    return userParts.length > 0 &&
+      new Set(userParts).size === userParts.length &&
+      userParts.every(part => expectedParts.includes(part));
   }
+
+  // 한국어 → 영어: 기존 방식 유지
+  return [fullAnswer].includes(fullAnswer);
+}
 
   // 한국어 → 영어: 전체 영어 단어만 정답으로 인정
   return [fullAnswer];
 }
 
 function makeQuestion(record, direction) {
-  const extras = record.extras.map(extra => ({
-    prompt: direction === 'en-ko' ? extra.en : extra.ko,
-    answer: direction === 'en-ko' ? extra.ko : extra.en,
-    kind: '부가표현'
-  }));
+  const includeExtras = document.getElementById('include-extras').checked;
+  
+  const extras = includeExtras
+    ? record.extras.map(extra => ({
+        prompt: direction === 'en-ko' ? extra.en : extra.ko,
+        answer: direction === 'en-ko' ? extra.ko : extra.en,
+        kind: '부가표현'
+      }))
+    : [];
   return {
     record, direction,
     prompt: direction === 'en-ko' ? record.word : record.meaning,
@@ -275,8 +289,11 @@ function gradeAnswers(rows) {
   const inputs = [...quizEl.querySelectorAll('input')];
   const results = rows.map((row, index) => {
     const user = inputs[index].value;
-    const accepted = acceptedAnswers(row.answer, currentDirection);
-    const correct = accepted.includes(normalizeAnswer(user));
+    const correct = acceptedAnswers(
+      row.answer,
+      currentDirection,
+      user
+    );
     return { ...row, user, correct };
   });
 
